@@ -1,5 +1,5 @@
 /* s/ash — ヒーローの「実績の壁」。手がけた映像と画面を、ブラウン管のテレビを積み上げた壁として流す（WebGL）。
- * ・静止画は2枚のアトラス（assets/hero/wall-a/b.webp、1枚に 256x144 のタイルが112）、映像は 4x3 にまとめた1本（wall-v.mp4、12秒で継ぎ目なく回る）
+ * ・静止画は2枚のアトラス（assets/hero/wall-a/b.webp、1枚に 256x144 のタイルが112）、映像は 4x3 の枠にまとめた1本（wall-v.mp4、12秒で継ぎ目なく回る。使うのは REEL.video.slots に並べたマスだけで、残りは空き）
  * ・テレビ1台ずつ：ベゼル・丸い角・ふくらんだ画面・走査線・画面の光の照り返し。チャンネルが変わるときは砂嵐・カラーバー・CH 表示・縦の流れ・電源の入り切り
  * ・見た目（トンマナ）は7通りを巡回：VECTOR／LED／COLOR TV／VHS／B/W／THERMAL／PRINT の順（スマホは VECTOR なし）。4.5秒ごとに、波のように1台ずつ切り替える。右上の札で次へ送れる
  * ・マウス：レンズ（中は本来の色で拡大）、乗っているタイルの事例名の札と CH 表示、ドラッグで壁が動き（速いと砂嵐＝チューニング）、放すと波紋、
@@ -14,11 +14,13 @@ const hero = document.querySelector('.hero'), cv = document.getElementById('hero
 if (!hero || !cv) return;
 const root = document.documentElement;
 const P = (window.SLASH_WORKS && window.SLASH_WORKS.projects) || [];
-const REEL = /*REEL*/{"cases":["crydope","ai-visibility","ai-observatory","ai-journey","marketing-command","navi","ai-film","data-agent","clean-room","urban-inbound","wallet-ads","omni-cx","price-research","isp-loyalty","fx-loyalty","owned-media","idea-studio","dealer-demo","condition-ui","taste-learn","reader-site","beauty-app","beauty-ui","music-hall","saas-site","bank-brand","dealer-community"],"stills":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,0,1,2,3,4,5,7,9,10,11,13,14,15,16,17,18,21,25,26,0,1,2,3,4,5,7,9,10,11,13,14,15,16,17,18,25,0,1,2,3,4,5,7,9,10,11,13,14,15,16,17,18,25,0,1,2,3,4,5,7,9,11,13,14,15,16,17,18,0,1,2,3,4,9,11,13,14,15,16,17,18,0,1,2,3,4,9,11,13,14,15,16,17,18,0,1,2,4,9,11,13,14,15,16,17,18,0,1,2,4,9,11,13,14,15,16,17,18,1,2,4,9,11,13,14,15,16,17,1,2,9,13,14,15,16,17,1,2,9,13,14,15,17],"video":{"slots":[0,0,0,6,6,2,2,5,1,17,17,16]}}/*END*/;
+const REEL = /*REEL*/{"cases":["ai-visibility","ai-observatory","ai-journey","marketing-command","navi","ai-film","data-agent","clean-room","urban-inbound","wallet-ads","omni-cx","price-research","isp-loyalty","fx-loyalty","owned-media","idea-studio","dealer-demo","condition-ui","taste-learn","reader-site","beauty-app","beauty-ui","music-hall","saas-site","bank-brand","dealer-community"],"stills":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,0,1,2,3,4,6,8,9,10,12,13,14,15,16,17,20,24,25,0,1,2,3,4,6,8,9,10,12,13,14,15,16,17,24,0,1,2,3,4,6,8,9,10,12,13,14,15,16,17,24,0,1,2,3,4,6,8,10,12,13,14,15,16,17,0,1,2,3,8,10,12,13,14,15,16,17,0,1,2,3,8,10,12,13,14,15,16,17,0,1,3,8,10,12,13,14,15,16,17,0,1,3,8,10,12,13,14,15,16,17,0,1,3,8,10,12,13,14,15,16,0,1,8,12,13,14,15,16,0,1,8,12,13,14,16],"video":{"slots":[5,5,1,1,4,0,16,16,15]}}/*END*/;
 const byId = {}; P.forEach((p, i) => { byId[p.id] = i; });
 const stillCase = REEL.stills.map(k => REEL.cases[k]);
 const slotCase = REEL.video.slots.map(k => REEL.cases[k]);
 const STILLS = stillCase.length, PER_ATLAS = 112, BARS = 1000;
+// 素材（wall-a/b.webp・wall-v*.mp4/webm）を作り直したら上げる。古い素材がブラウザに残ると、タイルの絵と事例名がずれる
+const REEL_V = '20261217a';
 
 let reduced = false;
 try { const s = localStorage.getItem('slash-motion'); reduced = s ? s === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; }
@@ -253,7 +255,7 @@ function startVideo() {
   // 画面の中に置く（iPhone の Safari は、画面に無い映像の再生を止めることがある）。壁の絵の下に隠れて見えない
   hero.insertBefore(video, cv);
   // H.264 が使えないブラウザ（一部の Linux 版など）は WebM（VP9）
-  video.src = 'assets/hero/wall-v' + (lite ? '-s' : '') + (video.canPlayType('video/mp4; codecs="avc1.640028"') ? '.mp4' : '.webm');
+  video.src = 'assets/hero/wall-v' + (lite ? '-s' : '') + (video.canPlayType('video/mp4; codecs="avc1.640028"') ? '.mp4' : '.webm') + '?v=' + REEL_V;
   const onFrame = () => { vidFrame = true; video.requestVideoFrameCallback(onFrame); };
   video.addEventListener('playing', () => {
     if (!vidOn) { vidOn = true; slotTx = lite ? [1 / 192, 1 / 108] : [1 / 384, 1 / 216]; if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(onFrame); }
@@ -276,8 +278,8 @@ const S = {
 const rnd = (() => { let s = (Date.now() ^ 0x5f3759df) >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; })();
 const wrap = (v, n) => ((v % n) + n) % n;
 const key = (cx, cy) => wrap(cx, GRID) + wrap(cy, GRID) * GRID;
-// 映像のマスの出やすさ：人物の映像（音楽・商品動画）は顔が目立つので控えめに、画面の動き（AI検索・司令室・デモ）を多めに
-const slotW = slotCase.map(c => c === 'crydope' ? .5 : c === 'ai-film' ? .6 : 1.1), slotSum = slotW.reduce((a, b) => a + b, 0);
+// 映像のマスの出やすさ：人物の映像（商品動画）は顔が目立つので控えめに、画面の動き（AI検索・司令室・デモ）を多めに
+const slotW = slotCase.map(c => c === 'ai-film' ? .6 : 1.1), slotSum = slotW.reduce((a, b) => a + b, 0);
 function pickSlot() { let r = rnd() * slotSum; for (let i = 0; i < slotW.length; i++) { r -= slotW[i]; if (r <= 0) return i; } return slotW.length - 1; }
 function pick(k) {
   // 映像を4割弱混ぜる。上下左右のマスと同じ中身（同じ映像の切り抜き違いも）にならないように選び直す
@@ -534,7 +536,7 @@ function draw(t) {
 /* ---------- 事例名の札（レンズの右下に添える） ---------- */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 let reelHover = false, tipSide = 0;
-const VISUAL = new Set(['crydope', 'ai-film']);
+const VISUAL = new Set(['ai-film']);
 function setReelHover(v) { if (v !== reelHover) { reelHover = v; root.classList.toggle('reel-hover', v); } }
 function updateTip(byPointer) {
   const c = hoverCell && hoverAmt > .2 ? caseOf(S.idx[hoverCell.k]) : null;
@@ -669,13 +671,13 @@ document.addEventListener('slash:motion', e => {
 
 /* ---------- はじめる ---------- */
 size(); showLook();
-loadAtlas('assets/hero/wall-a.webp', 0).then(ok => {
+loadAtlas('assets/hero/wall-a.webp?v=' + REEL_V, 0).then(ok => {
   if (!ok) { fail('atlas'); return; }
   stillCount = Math.min(STILLS, PER_ATLAS);
   const begin = () => { if (born >= 0) return; born = now(); lookNext = born + LOOK_FIRST; S.born.fill(-1); kick(); setTimeout(startVideo, 600); };
   // 開幕の演出があるときは、闇が割れるのに合わせて点ける
   if (root.classList.contains('intro-on') && !root.classList.contains('intro-done')) document.addEventListener('slash:intro-done', begin, { once: true });
   else begin();
-  if (!lite && STILLS > PER_ATLAS) loadAtlas('assets/hero/wall-b.webp', 1).then(ok2 => { if (ok2) stillCount = STILLS; });
+  if (!lite && STILLS > PER_ATLAS) loadAtlas('assets/hero/wall-b.webp?v=' + REEL_V, 1).then(ok2 => { if (ok2) stillCount = STILLS; });
 });
 });

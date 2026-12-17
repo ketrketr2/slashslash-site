@@ -344,7 +344,7 @@ function syncPlayback() {
 }
 
 /* ================= カード（GRID） ================= */
-const wallOf = src => String(src || '').replace('assets/works/', 'assets/wall/').replace('assets/crydope-', 'assets/wall/crydope-');
+const wallOf = src => String(src || '').replace('assets/works/', 'assets/wall/');
 /* カード・一覧の事例は、事例のページ（/works/<id>/。tools/build_pages.py が書き出す）への本物のリンクにする。
  * ふつうに押すと、これまでどおりこのページの中で「事例の詳細」を開く。⌘/Ctrl/Shift を押しながら・中ボタンなら、事例のページを開く。 */
 const pageOf = p => `/works/${encodeURIComponent(p.id)}/`;

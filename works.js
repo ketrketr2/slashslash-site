@@ -88,11 +88,6 @@ window.SLASH_WORKS = {
    "group": "do"
   },
   {
-   "id": "mv",
-   "label": "MV制作",
-   "group": "do"
-  },
-  {
    "id": "video",
    "label": "映像制作",
    "group": "do"
@@ -110,11 +105,6 @@ window.SLASH_WORKS = {
   {
    "id": "sns",
    "label": "SNS運用",
-   "group": "do"
-  },
-  {
-   "id": "artist",
-   "label": "アーティスト",
    "group": "do"
   },
   {
@@ -155,11 +145,6 @@ window.SLASH_WORKS = {
   {
    "id": "f-tel",
    "label": "通信",
-   "group": "field"
-  },
-  {
-   "id": "f-music",
-   "label": "音楽",
    "group": "field"
   },
   {
@@ -219,217 +204,6 @@ window.SLASH_WORKS = {
   }
  ],
  "projects": [
-  {
-   "id": "crydope",
-   "own": true,
-   "label": "Cry DOPE",
-   "title": "CRY DOPE",
-   "kicker": "ARTIST PRODUCTION",
-   "industry": "音楽",
-   "year": "2026",
-   "status": "プロデュース・運用中",
-   "tags": [
-    "artist",
-    "mv",
-    "video",
-    "sns",
-    "ads",
-    "visual",
-    "brand",
-    "f-music"
-   ],
-   "subtitle": "衣装、MV、SNSのショート動画、広告、配信用のビジュアルまで、ひとつの世界観で",
-   "summary": "Syuri × Sonar の2人組、Cry DOPE。世界観の設計から衣装、楽曲、MV、SNSのショート動画、広告クリエイティブ、配信サービス用のビジュアルまでを一貫して手がけ、作品と聴き手の出会いを設計している。2026年10月にデビュー曲「DARK DOPAMINE」の配信を始めた。",
-   "can": [
-    "アーティストの世界観とブランドの設計",
-    "衣装のデザイン",
-    "MV（ミュージックビデオ）の企画・制作",
-    "SNS用ショート動画の制作と投稿の運用",
-    "広告クリエイティブの制作と、出稿の設計",
-    "楽曲・歌詞の制作とアートディレクション"
-   ],
-   "process": [
-    "アーティストの世界観と、ビジュアル・発信の方針を設計",
-    "衣装、MV、ショート動画、広告、ジャケットなどを制作",
-    "SNSと広告で発信し、反応を見て次の制作に返す"
-   ],
-   "team": [
-    "lead",
-    "planner",
-    "visual",
-    "designer",
-    "sns",
-    "ads"
-   ],
-   "note": "写真・ジャケット・動画は、公開済みの素材から抜粋しています。",
-   "tape": [
-    "CRY DOPE",
-    "SYURI × SONAR",
-    "DARK DOPAMINE",
-    "COSTUME",
-    "MV",
-    "SNS",
-    "ADS"
-   ],
-   "links": [
-    {
-     "label": "Cry DOPE OFFICIAL",
-     "href": "https://crydope.github.io/"
-    },
-    {
-     "label": "DARK DOPAMINE を聴く",
-     "href": "https://linkco.re/d72DCCvF"
-    }
-   ],
-   "gallery": [
-    {
-     "src": "assets/works/crydope/mv-excerpt.webm",
-     "kind": "video",
-     "poster": "assets/works/crydope/mv-excerpt.jpg",
-     "title": "DARK DOPAMINE のMV（抜粋）",
-     "caption": "夜の街のロケと、2人の近い距離の表情で組んだミュージックビデオから抜粋。",
-     "alt": "夜の繁華街の交差点に立つ2人のアーティスト",
-     "focus": "50% 50%",
-     "tone": "dark",
-     "ratio": 0.562
-    },
-    {
-     "src": "assets/works/crydope/03-sns-short-b.webm",
-     "kind": "video",
-     "poster": "assets/works/crydope/03-sns-short-b.jpg",
-     "title": "ショート動画",
-     "caption": "2人の並びと掛け合いで見せる、SNS用の縦型ショート動画。",
-     "alt": "2人のアーティストが並ぶ縦型の動画",
-     "focus": "50% 50%",
-     "tone": "dark",
-     "ratio": 1.778
-    },
-    {
-     "src": "assets/works/crydope/04-ad-a.webm",
-     "kind": "video",
-     "poster": "assets/works/crydope/04-ad-a.jpg",
-     "title": "広告クリエイティブ A",
-     "caption": "冒頭で顔に寄り、短い尺で目を止める広告用の縦型動画。",
-     "alt": "夜景を背にしたアーティストの顔のアップの縦型動画",
-     "focus": "50% 50%",
-     "tone": "dark",
-     "ratio": 1.778
-    },
-    {
-     "src": "assets/works/crydope/05-ad-b.webm",
-     "kind": "video",
-     "poster": "assets/works/crydope/05-ad-b.jpg",
-     "title": "広告クリエイティブ B",
-     "caption": "2人の動きで目を止める広告用の縦型動画。",
-     "alt": "片目を手で隠す2人のアーティストの縦型動画",
-     "focus": "50% 50%",
-     "tone": "dark",
-     "ratio": 1.778
-    },
-    {
-     "src": "assets/works/crydope/06-sns-release.webm",
-     "kind": "video",
-     "poster": "assets/works/crydope/06-sns-release.jpg",
-     "title": "配信開始の告知",
-     "caption": "配信開始を知らせるSNS用の動画。2人の顔を上下に分けて見せる。",
-     "alt": "上下に分かれた2人の顔と、ジャケットの映像",
-     "focus": "50% 50%",
-     "tone": "dark",
-     "ratio": 1.778
-    },
-    {
-     "src": "assets/crydope-jacket.jpg",
-     "kind": "image",
-     "title": "DARK DOPAMINE",
-     "caption": "配信中の楽曲「DARK DOPAMINE」のジャケット。",
-     "alt": "DARK DOPAMINEのジャケット",
-     "focus": "50% 50%",
-     "tone": "dark",
-     "ratio": 1.0
-    },
-    {
-     "src": "assets/crydope-poster.jpg",
-     "kind": "image",
-     "title": "公開ビジュアル",
-     "caption": "公開済みのアーティスト写真。",
-     "alt": "夜景を背にした2人のアーティスト写真",
-     "focus": "50% 40%",
-     "tone": "dark",
-     "ratio": 1.778
-    },
-    {
-     "src": "assets/crydope-street.jpg",
-     "kind": "image",
-     "title": "街の写真",
-     "caption": "公開済みのアーティスト写真。",
-     "alt": "街中に立つ2人のアーティスト写真",
-     "focus": "50% 40%",
-     "tone": "dark",
-     "ratio": 1.333
-    },
-    {
-     "src": "assets/crydope-film.jpg",
-     "kind": "image",
-     "title": "フィルム写真",
-     "caption": "公開済みのアーティスト写真。",
-     "alt": "ノイズの多いフィルム調のアーティスト写真",
-     "focus": "50% 40%",
-     "tone": "dark",
-     "ratio": 1.333
-    }
-   ],
-   "layers": [
-    {
-     "type": "video",
-     "name": "MV",
-     "tag": "MV",
-     "src": "assets/works/crydope/mv-excerpt.webm",
-     "alt": "夜の繁華街の交差点に立つ2人のアーティスト",
-     "focus": "50% 50%",
-     "tone": "dark",
-     "title": "DARK DOPAMINE のMV（抜粋）",
-     "ratio": 0.562,
-     "poster": "assets/works/crydope/mv-excerpt.jpg"
-    },
-    {
-     "type": "video",
-     "name": "SHORT",
-     "tag": "SNS",
-     "src": "assets/works/crydope/03-sns-short-b.webm",
-     "alt": "2人のアーティストが並ぶ縦型の動画",
-     "focus": "50% 50%",
-     "tone": "dark",
-     "title": "ショート動画",
-     "ratio": 1.778,
-     "poster": "assets/works/crydope/03-sns-short-b.jpg"
-    },
-    {
-     "type": "image",
-     "name": "JACKET",
-     "tag": "アートワーク",
-     "src": "assets/crydope-jacket.jpg",
-     "alt": "DARK DOPAMINEのジャケット",
-     "focus": "50% 50%",
-     "tone": "dark",
-     "title": "DARK DOPAMINE",
-     "ratio": 1.0
-    },
-    {
-     "type": "video",
-     "name": "AD",
-     "tag": "広告",
-     "src": "assets/works/crydope/04-ad-a.webm",
-     "alt": "夜景を背にしたアーティストの顔のアップの縦型動画",
-     "focus": "50% 50%",
-     "tone": "dark",
-     "title": "広告クリエイティブ A",
-     "ratio": 1.778,
-     "poster": "assets/works/crydope/04-ad-a.jpg"
-    }
-   ],
-   "no": "01",
-   "results": []
-  },
   {
    "id": "ai-visibility",
    "label": "AI検索での見え方の計測",
@@ -616,7 +390,7 @@ window.SLASH_WORKS = {
      "ratio": 0.666
     }
    ],
-   "no": "02",
+   "no": "01",
    "results": [],
    "links": []
   },
@@ -790,7 +564,7 @@ window.SLASH_WORKS = {
      "ratio": 0.716
     }
    ],
-   "no": "03",
+   "no": "02",
    "results": [],
    "links": []
   },
@@ -928,7 +702,7 @@ window.SLASH_WORKS = {
      "ratio": 0.666
     }
    ],
-   "no": "04",
+   "no": "03",
    "results": [],
    "links": []
   },
@@ -1077,7 +851,7 @@ window.SLASH_WORKS = {
      "ratio": 0.562
     }
    ],
-   "no": "05",
+   "no": "04",
    "results": [],
    "links": []
   },
@@ -1218,7 +992,7 @@ window.SLASH_WORKS = {
      "tone": "accent"
     }
    ],
-   "no": "06",
+   "no": "05",
    "results": []
   },
   {
@@ -1360,7 +1134,7 @@ window.SLASH_WORKS = {
      "tone": "accent"
     }
    ],
-   "no": "07",
+   "no": "06",
    "results": [],
    "links": []
   },
@@ -1498,7 +1272,7 @@ window.SLASH_WORKS = {
      ]
     }
    ],
-   "no": "08",
+   "no": "07",
    "results": [],
    "links": []
   },
@@ -1634,7 +1408,7 @@ window.SLASH_WORKS = {
      "ratio": 0.666
     }
    ],
-   "no": "09",
+   "no": "08",
    "results": [],
    "links": []
   },
@@ -1889,7 +1663,7 @@ window.SLASH_WORKS = {
      "ratio": 0.562
     }
    ],
-   "no": "10",
+   "no": "09",
    "results": [],
    "links": []
   },
@@ -2027,7 +1801,7 @@ window.SLASH_WORKS = {
      "ratio": 0.666
     }
    ],
-   "no": "11",
+   "no": "10",
    "results": [],
    "links": []
   },
@@ -2180,7 +1954,7 @@ window.SLASH_WORKS = {
      "ratio": 0.562
     }
    ],
-   "no": "12",
+   "no": "11",
    "links": []
   },
   {
@@ -2318,7 +2092,7 @@ window.SLASH_WORKS = {
      "tone": "accent"
     }
    ],
-   "no": "13",
+   "no": "12",
    "results": [],
    "links": []
   },
@@ -2596,7 +2370,7 @@ window.SLASH_WORKS = {
      "ratio": 0.562
     }
    ],
-   "no": "14",
+   "no": "13",
    "results": [],
    "links": []
   },
@@ -2833,7 +2607,7 @@ window.SLASH_WORKS = {
      "ratio": 0.562
     }
    ],
-   "no": "15",
+   "no": "14",
    "results": [],
    "links": []
   },
@@ -3080,7 +2854,7 @@ window.SLASH_WORKS = {
      "ratio": 0.563
     }
    ],
-   "no": "16",
+   "no": "15",
    "results": [],
    "links": []
   },
@@ -3246,7 +3020,7 @@ window.SLASH_WORKS = {
      "ratio": 0.625
     }
    ],
-   "no": "17",
+   "no": "16",
    "results": [],
    "links": []
   },
@@ -3433,7 +3207,7 @@ window.SLASH_WORKS = {
      "ratio": 0.625
     }
    ],
-   "no": "18",
+   "no": "17",
    "results": [],
    "links": []
   },
@@ -3575,7 +3349,7 @@ window.SLASH_WORKS = {
      "ratio": 0.569
     }
    ],
-   "no": "19",
+   "no": "18",
    "results": [],
    "links": []
   },
@@ -3710,7 +3484,7 @@ window.SLASH_WORKS = {
      "ratio": 0.666
     }
    ],
-   "no": "20",
+   "no": "19",
    "results": [],
    "links": []
   },
@@ -3853,7 +3627,7 @@ window.SLASH_WORKS = {
      "ratio": 0.666
     }
    ],
-   "no": "21",
+   "no": "20",
    "links": []
   },
   {
@@ -3988,7 +3762,7 @@ window.SLASH_WORKS = {
      "ratio": 0.666
     }
    ],
-   "no": "22",
+   "no": "21",
    "results": [],
    "links": []
   },
@@ -4126,7 +3900,7 @@ window.SLASH_WORKS = {
      "ratio": 0.666
     }
    ],
-   "no": "23",
+   "no": "22",
    "links": []
   },
   {
@@ -4265,7 +4039,7 @@ window.SLASH_WORKS = {
      "ratio": 0.666
     }
    ],
-   "no": "24",
+   "no": "23",
    "results": [],
    "links": []
   },
@@ -4408,7 +4182,7 @@ window.SLASH_WORKS = {
      "ratio": 0.666
     }
    ],
-   "no": "25",
+   "no": "24",
    "links": []
   },
   {
@@ -4559,7 +4333,7 @@ window.SLASH_WORKS = {
      "ratio": 0.693
     }
    ],
-   "no": "26",
+   "no": "25",
    "links": []
   },
   {
@@ -4702,7 +4476,7 @@ window.SLASH_WORKS = {
      "tone": "accent"
     }
    ],
-   "no": "27",
+   "no": "26",
    "links": []
   }
  ],
@@ -5084,7 +4858,6 @@ window.SLASH_WORKS = {
     "PR"
    ],
    "works": [
-    "crydope",
     "ai-film",
     "bank-brand",
     "music-hall",
@@ -5126,12 +4899,10 @@ window.SLASH_WORKS = {
    "proto"
   ],
   "content": [
-   "mv",
    "video",
    "visual",
    "ads",
    "sns",
-   "artist",
    "pr"
   ]
  },
