@@ -10,7 +10,7 @@ const pad = n => String(n).padStart(2, '0');
 const root = document.documentElement, body = document.body;
 const fine = matchMedia('(hover:hover) and (pointer:fine)');
 const byId = Object.fromEntries(D.projects.map(p => [p.id, p]));
-const wallOf = src => src.replace('assets/works/', 'assets/wall/');
+const wallOf = src => src.replace('assets/works/', 'assets/wall/').replace('assets/crydope-', 'assets/wall/crydope-');
 const go = el => { if (el) el.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' }); };
 // 計測（analytics.js。本番だけで動く。ほかの環境では何もしない）
 const track = (name, params) => { try { if (window.slashTrack) window.slashTrack(name, params); } catch (e) { } };
